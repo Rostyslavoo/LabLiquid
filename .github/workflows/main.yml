@@ -1,17 +1,23 @@
 name: test
-on:  push
+
+on:
+  push
 jobs:
   main:
     runs-on: ubuntu-latest
-    steps: 
-      - name: Install Jupyter
-        run: python3 -m pip install jupyter nbformat nbclient
-      - run: python -c "print('hello')"
+
+    steps:
       - uses: actions/checkout@v7
+
+      - name: Install Python libraries
+        run: python3 -m pip install jupyter nbformat nbclient numpy matplotlib PyMPDATA open-atmos-jupyter-utils
+
       - uses: quarto-dev/quarto-actions/setup@v2
-        with: 
+        with:
           tinytex: true
-      - run: quarto render test.ipynb --execute --to pdf
+
+      - run: quarto render water.ipynb --execute --to pdf
+
       - uses: actions/upload-artifact@v7
         with:
           path: test.pdf
