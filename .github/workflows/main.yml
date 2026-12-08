@@ -16,7 +16,7 @@ jobs:
         with:
           tinytex: true
 
-      - run: quarto render water.ipynb --execute --to pdf
+      - run: quarto render waterProject.ipynb --execute --to pdf
 
       - uses: actions/upload-artifact@v7
         with:
